@@ -9,10 +9,11 @@
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(ellipse at 50% 42%,#1d3a33,#07110f 74%);font:14px system-ui,sans-serif;color:#cfe3d8}
-canvas{display:block;touch-action:none;cursor:pointer}
+*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{display:block;touch-action:none;cursor:pointer;outline:none}
 p,button.r{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap}
 p{top:calc(8px + env(safe-area-inset-top,0px));margin:0}
-button.r{bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#b3202f;color:#fff;border:0;border-radius:99px;padding:10px 22px;font:600 15px system-ui,sans-serif;cursor:pointer}
+button.r{bottom:calc(80px + env(safe-area-inset-bottom,0px));background:#b3202f;color:#fff;border:0;border-radius:99px;padding:10px 22px;font:600 15px system-ui,sans-serif;cursor:pointer}
 #k{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none;opacity:0;transition:opacity .35s;background:rgba(3,8,6,.62);font-family:Georgia,'Times New Roman',serif;--w:min(80vw,320px);--h:min(calc(var(--w)*1.45),calc(100vh - 110px))}
 #k.show{opacity:1;pointer-events:auto}
 #k .scene{perspective:1300px;transform:translateY(26px) scale(.92);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -59,7 +60,7 @@ I hope you're having a really lovely time this Christmas. May your day be filled
     </div>
   </div></div>
 </div>
-<button class="r" id="b">Assemble again</button>
+<button class="r" id="b">Again</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 if(!window.THREE){document.getElementById('t').textContent='Failed to load. Please reload the page.'}else{
@@ -233,7 +234,7 @@ function frame(now){
   if(!calm){const a=sg.attributes.position;for(let i=0;i<NS;i++){a.array[i*3+1]-=(14+i%7*3)*dt;a.array[i*3]+=Math.sin(now/900+i)*4*dt;if(a.array[i*3+1]<-190)a.array[i*3+1]=190}a.needsUpdate=true}
   {const q=open?'Tap the flowers to close them':'Tap the flowers to bloom';if(q!==tulis){tulis=q;ht.textContent=q}
     kartu.getWorldPosition(pv);pv.project(cam);
-    const gx=(pv.x+1)/2*innerWidth,gy=Math.min((1-pv.y)/2*innerHeight+26,innerHeight-110);
+    const gx=(pv.x+1)/2*innerWidth,gy=Math.min((1-pv.y)/2*innerHeight+26,innerHeight-175);
     gl.style.left=Math.max(100,Math.min(innerWidth-100,gx))+'px';gl.style.top=gy+'px';
     gl.style.opacity=(dibaca||time<4.8)?0:1}
   tag.rotation.z=Math.sin(now/800)*.14;tag.rotation.x=-.2+Math.sin(now/1100+1)*.05;
